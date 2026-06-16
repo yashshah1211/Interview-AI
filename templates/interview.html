@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Interview AI
+    </title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family:
+            'Inter',
+            sans-serif;
+
+            background:
+            linear-gradient(
+                135deg,
+                #020617,
+                #0f172a,
+                #111827
+            );
+
+            color:
+            white;
+
+            min-height:
+            100vh;
+
+            padding:
+            50px 20px;
+        }
+
+        .container {
+
+            width:
+            100%;
+
+            max-width:
+            900px;
+
+            margin:
+            auto;
+        }
+
+        .header {
+
+            text-align:
+            center;
+
+            margin-bottom:
+            30px;
+        }
+
+        .badge {
+
+            display:
+            inline-block;
+
+            background:
+            rgba(
+                59,
+                130,
+                246,
+                0.15
+            );
+
+            color:
+            #93c5fd;
+
+            padding:
+            10px 18px;
+
+            border-radius:
+            999px;
+
+            font-size:
+            14px;
+
+            margin-bottom:
+            18px;
+        }
+
+        h1 {
+
+            font-size:
+            48px;
+
+            margin-bottom:
+            10px;
+        }
+
+        .subtitle {
+
+            color:
+            #94a3b8;
+
+            font-size:
+            18px;
+        }
+
+        .role {
+
+            color:
+            #60a5fa;
+
+            font-weight:
+            600;
+        }
+
+        .progress-wrapper {
+
+            width:
+            100%;
+
+            height:
+            12px;
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            border-radius:
+            999px;
+
+            overflow:
+            hidden;
+
+            margin:
+            35px 0;
+        }
+
+        .progress-bar {
+
+            height:
+            100%;
+
+            width:
+            12.5%;
+
+            background:
+            linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            transition:
+            0.4s ease;
+        }
+
+        .question-card {
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.05
+            );
+
+            border:
+            1px solid rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            backdrop-filter:
+            blur(24px);
+
+            border-radius:
+            34px;
+
+            padding:
+            40px;
+
+            transition:
+            0.3s;
+
+            box-shadow:
+            0 18px 40px rgba(
+                0,
+                0,
+                0,
+                0.25
+            );
+        }
+
+        .question-progress {
+
+            color:
+            #94a3b8;
+
+            margin-bottom:
+            24px;
+
+            font-size:
+            15px;
+        }
+
+        .question-number {
+
+            display:
+            flex;
+
+            align-items:
+            center;
+
+            justify-content:
+            center;
+
+            width:
+            58px;
+
+            height:
+            58px;
+
+            border-radius:
+            50%;
+
+            background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            font-size:
+            20px;
+
+            font-weight:
+            700;
+
+            margin-bottom:
+            22px;
+        }
+
+        .question-text {
+
+            font-size:
+            28px;
+
+            line-height:
+            1.6;
+
+            margin-bottom:
+            30px;
+        }
+
+        textarea {
+
+            width:
+            100%;
+
+            min-height:
+            220px;
+
+            resize:
+            vertical;
+
+            border:
+            none;
+
+            outline:
+            none;
+
+            border-radius:
+            24px;
+
+            padding:
+            24px;
+
+            font-size:
+            16px;
+
+            font-family:
+            inherit;
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.05
+            );
+
+            color:
+            white;
+
+            border:
+            1px solid rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            transition:
+            0.3s;
+        }
+
+        textarea:focus {
+
+            border-color:
+            #3b82f6;
+
+            box-shadow:
+            0 0 30px rgba(
+                59,
+                130,
+                246,
+                0.2
+            );
+        }
+
+        textarea::placeholder {
+
+            color:
+            #94a3b8;
+        }
+
+        .nav-buttons {
+
+            display:
+            flex;
+
+            justify-content:
+            space-between;
+
+            margin-top:
+            28px;
+        }
+
+        .nav-btn,
+        .submit-btn {
+
+            border:
+            none;
+
+            cursor:
+            pointer;
+
+            border-radius:
+            22px;
+
+            padding:
+            18px 30px;
+
+            font-size:
+            18px;
+
+            font-weight:
+            700;
+
+            transition:
+            0.3s;
+        }
+
+        .nav-btn {
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            color:
+            white;
+        }
+
+        .submit-btn {
+
+            width:
+            100%;
+
+            margin-top:
+            20px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color:
+            white;
+        }
+
+        .submit-btn:hover,
+        .nav-btn:hover {
+
+            transform:
+            translateY(-3px);
+        }
+
+        .loading-screen {
+
+            position:
+            fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+            rgba(
+                2,
+                6,
+                23,
+                0.95
+            );
+
+            backdrop-filter:
+            blur(12px);
+
+            display:
+            none;
+
+            flex-direction:
+            column;
+
+            justify-content:
+            center;
+
+            align-items:
+            center;
+
+            z-index:
+            9999;
+        }
+
+        .spinner {
+
+            width:
+            70px;
+
+            height:
+            70px;
+
+            border:
+            6px solid rgba(
+                255,
+                255,
+                255,
+                0.12
+            );
+
+            border-top:
+            6px solid #3b82f6;
+
+            border-radius:
+            50%;
+
+            animation:
+            spin 1s linear infinite;
+
+            margin-bottom:
+            20px;
+        }
+
+        @keyframes spin {
+
+            100% {
+
+                transform:
+                rotate(360deg);
+            }
+        }
+
+        
+.voice-controls {
+
+    display:
+    flex;
+
+    gap:
+    12px;
+
+    margin-top:
+    18px;
+}
+
+.voice-btn {
+
+    border:
+    none;
+
+    cursor:
+    pointer;
+
+    border-radius:
+    18px;
+
+    padding:
+    14px 22px;
+
+    font-size:
+    15px;
+
+    font-weight:
+    600;
+
+    color:
+    white;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    transition:
+    0.3s;
+}
+
+.voice-btn:hover {
+
+    transform:
+    translateY(-2px);
+}
+
+.stop-btn {
+
+    background:
+    rgba(
+        239,
+        68,
+        68,
+        0.16
+    );
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="badge">
+            🚀 Personalized AI Interview
+        </div>
+
+        <h1>
+            Mock Interview
+        </h1>
+
+        <p class="subtitle">
+
+            Role:
+            <span class="role">
+                {{ role }}
+            </span>
+
+        </p>
+
+        <div class="progress-wrapper">
+
+            <div
+                class="progress-bar"
+                id="progress-bar"
+            ></div>
+
+        </div>
+
+    </div>
+
+    <form
+        action="/evaluate"
+        method="POST"
+        id="interview-form"
+    >
+
+        <input
+            type="hidden"
+            name="role"
+            value="{{ role }}"
+        >
+
+        {% for question in questions %}
+
+        <div
+            class="question-card question-slide"
+            {% if loop.index0 != 0 %}
+            style="display:none;"
+            {% endif %}
+        >
+
+            <input
+                type="hidden"
+                name="question"
+                value="{{ question }}"
+            >
+
+            <div class="question-progress">
+
+                Question
+                {{ loop.index }}
+                of
+                {{ questions|length }}
+
+            </div>
+
+            <div class="question-number">
+
+                {{ loop.index }}
+
+            </div>
+
+            <div class="question-text">
+
+                {{ question }}
+
+            </div>
+
+            <textarea
+                name="answer"
+                placeholder="Write your answer here..."
+                required
+            ></textarea>
+
+        
+<div class="voice-controls">
+
+    <button
+        type="button"
+        class="voice-btn"
+        id="start-recording"
+    >
+        🎤 Start Speaking
+    </button>
+
+    <button
+        type="button"
+        class="voice-btn stop-btn"
+        id="stop-recording"
+    >
+        ⏹ Stop Speaking
+    </button>
+
+</div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="nav-buttons">
+
+            <button
+                type="button"
+                class="nav-btn"
+                id="prev-btn"
+                style="display:none;"
+            >
+                ← Previous
+            </button>
+
+            <button
+                type="button"
+                class="nav-btn"
+                id="next-btn"
+            >
+                Next →
+            </button>
+
+        </div>
+
+        <button
+            class="submit-btn"
+            id="submit-btn"
+            type="submit"
+            style="display:none;"
+        >
+            🚀 Evaluate My Interview
+        </button>
+
+    </form>
+
+</div>
+
+<div
+    id="loading-screen"
+    class="loading-screen"
+>
+
+    <div class="spinner"></div>
+
+    <h2>
+        Evaluating Interview...
+    </h2>
+
+    <p id="loading-text">
+        Analyzing answers...
+    </p>
+
+</div>
+
+<script>
+
+const slides =
+document.querySelectorAll(
+    ".question-slide"
+);
+
+const progressBar =
+document.getElementById(
+    "progress-bar"
+);
+
+const nextBtn =
+document.getElementById(
+    "next-btn"
+);
+
+const prevBtn =
+document.getElementById(
+    "prev-btn"
+);
+
+const submitBtn =
+document.getElementById(
+    "submit-btn"
+);
+
+const form =
+document.getElementById(
+    "interview-form"
+);
+
+const loadingScreen =
+document.getElementById(
+    "loading-screen"
+);
+
+let current = 0;
+
+function updateUI() {
+
+    slides.forEach(
+        (
+            slide,
+            index
+        ) => {
+
+            slide.style.display =
+            index === current
+            ? "block"
+            : "none";
+        }
+    );
+
+    progressBar.style.width =
+    `${
+        (
+            (current + 1)
+            /
+            slides.length
+        ) * 100
+    }%`;
+
+    prevBtn.style.display =
+    current === 0
+    ? "none"
+    : "block";
+
+    if (
+        current ===
+        slides.length - 1
+    ) {
+
+        nextBtn.style.display =
+        "none";
+
+        submitBtn.style.display =
+        "block";
+
+    } else {
+
+        nextBtn.style.display =
+        "block";
+
+        submitBtn.style.display =
+        "none";
+    }
+}
+
+nextBtn.addEventListener(
+    "click",
+    () => {
+
+        const textarea =
+        slides[current]
+        .querySelector(
+            "textarea"
+        );
+
+        if (
+            !textarea.value.trim()
+        ) {
+
+            alert(
+                "Please answer before continuing."
+            );
+
+            return;
+        }
+
+        current++;
+
+        updateUI();
+
+        window.scrollTo({
+            top: 0,
+            behavior:
+            "smooth"
+        });
+    }
+);
+
+prevBtn.addEventListener(
+    "click",
+    () => {
+
+        current--;
+
+        updateUI();
+    }
+);
+
+form.addEventListener(
+    "submit",
+    () => {
+
+        loadingScreen.style.display =
+        "flex";
+    }
+);
+
+updateUI();
+
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+    const recognition =
+    new SpeechRecognition();
+
+    recognition.continuous =
+    true;
+
+    recognition.interimResults =
+    true;
+
+    recognition.lang =
+    "en-US";
+
+    let currentTextarea =
+    null;
+
+    document
+    .querySelectorAll(
+        ".question-card"
+    )
+    .forEach(
+        (
+            card
+        ) => {
+
+            const startBtn =
+            card.querySelector(
+                "#start-recording"
+            );
+
+            const stopBtn =
+            card.querySelector(
+                "#stop-recording"
+            );
+
+            const textarea =
+            card.querySelector(
+                "textarea"
+            );
+
+            startBtn
+            .addEventListener(
+                "click",
+                () => {
+
+                    currentTextarea =
+                    textarea;
+
+                    recognition.start();
+
+                    startBtn.innerText =
+                    "🎙 Listening...";
+                }
+            );
+
+            stopBtn
+            .addEventListener(
+                "click",
+                () => {
+
+                    recognition.stop();
+
+                    startBtn.innerText =
+                    "🎤 Start Speaking";
+                }
+            );
+        }
+    );
+
+    recognition.onresult =
+    (
+        event
+    ) => {
+
+        let transcript =
+        "";
+
+        for (
+
+            let i =
+            event.resultIndex;
+
+            i <
+            event.results.length;
+
+            i++
+
+        ) {
+
+            transcript +=
+            event.results[i][0]
+            .transcript;
+        }
+
+        if (
+            currentTextarea
+        ) {
+
+            currentTextarea.value =
+            transcript;
+        }
+    };
+
+} else {
+
+    alert(
+        "Voice recognition only works in Chrome."
+    );
+}
+
+</script>
+
+</body>
+</html>

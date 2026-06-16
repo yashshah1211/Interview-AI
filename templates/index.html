@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Interview AI
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family:
+            'Inter',
+            sans-serif;
+
+            min-height:
+            100vh;
+
+            background:
+            linear-gradient(
+                135deg,
+                #020617,
+                #0f172a,
+                #111827
+            );
+
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .blob {
+
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+        }
+
+        .blob-1 {
+
+            width: 350px;
+            height: 350px;
+            background: #2563eb;
+            top: -80px;
+            left: -80px;
+        }
+
+        .blob-2 {
+
+            width: 300px;
+            height: 300px;
+            background: #7c3aed;
+            bottom: -80px;
+            right: -80px;
+        }
+
+        
+.container {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    min-height: auto;
+
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.06
+    );
+
+    backdrop-filter:
+    blur(20px);
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    border-radius:
+    32px;
+
+    padding:
+    36px 36px 28px 36px;
+
+    position:
+    relative;
+
+    z-index:
+    10;
+
+    box-shadow:
+    0 20px 50px rgba(
+        0,
+        0,
+        0,
+        0.35
+    );
+
+    animation:
+    fadeIn 0.7s ease;
+}
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform:
+                translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                translateY(0);
+            }
+        }
+
+        .badge {
+
+            width: fit-content;
+
+            margin: auto;
+
+            padding:
+            8px 16px;
+
+            border-radius:
+            999px;
+
+            background:
+            rgba(
+                59,
+                130,
+                246,
+                0.15
+            );
+
+            color:
+            #93c5fd;
+
+            font-size:
+            14px;
+
+            margin-bottom:
+            24px;
+        }
+
+        h1 {
+
+            color: white;
+            text-align: center;
+
+            font-size:
+            52px;
+
+            font-weight:
+            700;
+
+            margin-bottom:
+            14px;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color:
+            #94a3b8;
+
+            font-size:
+            18px;
+
+            line-height:
+            1.7;
+
+            margin-bottom:
+            38px;
+        }
+
+        .upload-card {
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.04
+            );
+
+            border:
+            2px dashed rgba(
+                255,
+                255,
+                255,
+                0.12
+            );
+
+            border-radius:
+            24px;
+
+            padding:
+            35px;
+
+            text-align:
+            center;
+
+            transition:
+            0.3s;
+
+            margin-bottom:
+            20px;
+        }
+
+        .upload-card:hover {
+
+            transform:
+            translateY(-3px);
+
+            border-color:
+            rgba(
+                59,
+                130,
+                246,
+                0.5
+            );
+        }
+
+        .upload-icon {
+
+            font-size:
+            42px;
+
+            margin-bottom:
+            12px;
+        }
+
+        .upload-title {
+
+            color:
+            white;
+
+            font-size:
+            18px;
+
+            font-weight:
+            600;
+
+            margin-bottom:
+            8px;
+        }
+
+        .upload-text {
+
+            color:
+            #94a3b8;
+
+            font-size:
+            14px;
+        }
+
+        input[type="file"] {
+
+            width:
+            100%;
+
+            margin-top:
+            20px;
+
+            color:
+            #cbd5e1;
+        }
+
+        .ts-wrapper {
+
+            margin-top:
+            18px;
+        }
+
+        .ts-control {
+
+            background:
+            rgba(
+                255,
+                255,
+                255,
+                0.06
+            ) !important;
+
+            border:
+            1px solid rgba(
+                255,
+                255,
+                255,
+                0.08
+            ) !important;
+
+            border-radius:
+            18px !important;
+
+            min-height:
+            58px !important;
+
+            padding:
+            14px !important;
+
+            color:
+            white !important;
+
+            box-shadow:
+            none !important;
+        }
+
+        .ts-control input {
+
+            color:
+            white !important;
+        }
+
+        .ts-dropdown {
+
+            background:
+            #111827 !important;
+
+            border:
+            none !important;
+
+            border-radius:
+            18px !important;
+
+            overflow:
+            hidden;
+        }
+
+        .option {
+
+            color:
+            white !important;
+
+            padding:
+            14px !important;
+        }
+
+        .option:hover {
+
+            background:
+            #1e293b !important;
+        }
+
+        button {
+
+            width:
+            100%;
+
+            border:
+            none;
+
+            border-radius:
+            18px;
+
+            padding:
+            18px;
+
+            margin-top:
+            24px;
+
+            font-size:
+            18px;
+
+            font-weight:
+            600;
+
+            cursor:
+            pointer;
+
+            color:
+            white;
+
+            background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            transition:
+            0.3s;
+        }
+
+        button:hover {
+
+            transform:
+            translateY(-3px);
+
+            box-shadow:
+            0 15px 30px rgba(
+                59,
+                130,
+                246,
+                0.35
+            );
+        }
+
+        
+
+.difficulty-wrapper {
+
+    margin-top: 14px;
+    margin-bottom: 14px;
+}
+
+.difficulty-label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.difficulty-select {
+
+    width: 100%;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.06
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    color: white;
+
+    padding:
+    14px 18px;
+
+    border-radius:
+    16px;
+
+    font-size:
+    15px;
+
+    outline:
+    none;
+
+    transition:
+    0.3s;
+
+    appearance:
+    none;
+}
+
+.difficulty-select:focus {
+
+    border-color:
+    #7c3aed;
+
+    box-shadow:
+    0 0 16px
+    rgba(
+        124,
+        58,
+        237,
+        0.25
+    );
+}
+
+.difficulty-select option {
+
+    background:
+    #111827;
+
+    color:
+    white;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+
+        <div class="badge">
+            🚀 AI-Powered Interview Practice
+        </div>
+
+        <h1>
+            Interview AI
+        </h1>
+
+        <p class="subtitle">
+            Upload your resume and get
+            personalized interview
+            questions for 100+ careers.
+        </p>
+
+        <form
+            action="/upload"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div
+    class="upload-card"
+    id="drop-zone"
+>
+
+    <div class="upload-icon">
+        📄
+    </div>
+
+    <div class="upload-title">
+        Drag & Drop Resume
+    </div>
+
+    <div class="upload-text">
+        PDF only • or click to upload
+    </div>
+
+    <input
+        type="file"
+        id="resume-upload"
+        name="resume"
+        accept=".pdf"
+        required
+        hidden
+    >
+
+</div>
+
+            
+<select
+    id="career-select"
+    name="role"
+    required
+>
+    <option value="">
+        Search for a career...
+    </option>
+
+    <option>Actor</option>
+    <option>Actuary</option>
+    <option>Administrative Officer</option>
+    <option>Advertising Executive</option>
+    <option>Aeronautical Engineer</option>
+    <option>AI Engineer</option>
+    <option>Animator</option>
+    <option>Architect</option>
+    <option>Art Director</option>
+    <option>Artist</option>
+    <option>Astronomer</option>
+    <option>Attorney</option>
+    <option>Auditor</option>
+    <option>Bank Manager</option>
+    <option>Banking Analyst</option>
+    <option>Biochemist</option>
+    <option>Biomedical Engineer</option>
+    <option>Biotechnologist</option>
+    <option>Blockchain Developer</option>
+    <option>Brand Manager</option>
+    <option>Business Analyst</option>
+    <option>Business Consultant</option>
+    <option>CA</option>
+    <option>Cardiologist</option>
+    <option>Career Counselor</option>
+    <option>Cartoonist</option>
+    <option>CFO</option>
+    <option>Chartered Accountant</option>
+    <option>Chef</option>
+    <option>Civil Engineer</option>
+    <option>Clinical Psychologist</option>
+    <option>Cloud Engineer</option>
+    <option>Commercial Pilot</option>
+    <option>Company Secretary</option>
+    <option>Content Creator</option>
+    <option>Content Writer</option>
+    <option>Copywriter</option>
+    <option>Corporate Lawyer</option>
+    <option>Counselor</option>
+    <option>Criminologist</option>
+    <option>Cyber Security Analyst</option>
+    <option>Data Analyst</option>
+    <option>Data Engineer</option>
+    <option>Data Scientist</option>
+    <option>Dentist</option>
+    <option>Dermatologist</option>
+    <option>Detective</option>
+    <option>Digital Marketing Manager</option>
+    <option>Doctor</option>
+    <option>Economist</option>
+    <option>Editor</option>
+    <option>Electrical Engineer</option>
+    <option>Entrepreneur</option>
+    <option>Event Manager</option>
+    <option>Fashion Designer</option>
+    <option>Film Director</option>
+    <option>Financial Advisor</option>
+    <option>Financial Analyst</option>
+    <option>Fitness Coach</option>
+    <option>Forensic Scientist</option>
+    <option>Frontend Developer</option>
+    <option>Game Designer</option>
+    <option>Game Developer</option>
+    <option>General Physician</option>
+    <option>Geneticist</option>
+    <option>Government Officer</option>
+    <option>Graphic Designer</option>
+    <option>Hardware Engineer</option>
+    <option>Historian</option>
+    <option>HR Manager</option>
+    <option>Illustrator</option>
+    <option>Industrial Designer</option>
+    <option>Interior Designer</option>
+    <option>Investment Analyst</option>
+    <option>Investment Banker</option>
+    <option>Journalist</option>
+    <option>Judge</option>
+    <option>Lawyer</option>
+    <option>Lecturer</option>
+    <option>Machine Learning Engineer</option>
+    <option>Marketing Executive</option>
+    <option>Mechanical Engineer</option>
+    <option>Medical Researcher</option>
+    <option>Microbiologist</option>
+    <option>Mobile App Developer</option>
+    <option>Naval Officer</option>
+    <option>Neurologist</option>
+    <option>Nurse</option>
+    <option>Nutritionist</option>
+    <option>Operations Manager</option>
+    <option>Orthopedic Doctor</option>
+    <option>Painter</option>
+    <option>Pathologist</option>
+    <option>Pediatrician</option>
+    <option>Petroleum Engineer</option>
+    <option>Pharmacist</option>
+    <option>Photographer</option>
+    <option>Physiotherapist</option>
+    <option>Pilot</option>
+    <option>Political Analyst</option>
+    <option>Product Designer</option>
+    <option>Product Manager</option>
+    <option>Professor</option>
+    <option>Professor of Psychology</option>
+    <option>Project Manager</option>
+    <option>Psychiatrist</option>
+    <option>Psychologist</option>
+    <option>Public Relations Manager</option>
+    <option>Radiologist</option>
+    <option>Research Analyst</option>
+    <option>Research Scientist</option>
+    <option>Sales Executive</option>
+    <option>Scientist</option>
+    <option>SEO Specialist</option>
+    <option>Social Media Manager</option>
+    <option>Software Developer</option>
+    <option>Software Engineer</option>
+    <option>Sports Coach</option>
+    <option>Statistician</option>
+    <option>Stock Market Analyst</option>
+    <option>Surgeon</option>
+    <option>System Administrator</option>
+    <option>Teacher</option>
+    <option>Therapist</option>
+    <option>Travel Consultant</option>
+    <option>UI Designer</option>
+    <option>UI/UX Designer</option>
+    <option>UX Researcher</option>
+    <option>Veterinarian</option>
+    <option>Video Editor</option>
+    <option>Web Designer</option>
+    <option>Web Developer</option>
+    <option>Writer</option>
+
+</select>
+
+
+            
+<div class="difficulty-wrapper">
+
+    <label class="difficulty-label">
+        Interview Difficulty
+    </label>
+
+    <select
+        name="difficulty"
+        class="difficulty-select"
+        required
+    >
+        <option value="Easy">
+            Easy
+        </option>
+
+        <option value="Medium" selected>
+            Medium
+        </option>
+
+        <option value="Hard">
+            Hard
+        </option>
+
+        <option value="Expert">
+            Expert / FAANG / Big 4
+        </option>
+
+    </select>
+
+</div>
+            <button type="submit">
+                Start Interview →
+            </button>
+
+        </form>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+
+new TomSelect(
+    "#career-select",
+    {
+        create: false,
+
+        sortField: {
+            field: "text",
+            direction: "asc"
+        }
+    }
+);
+
+const dropZone =
+document.getElementById(
+    "drop-zone"
+);
+
+const fileInput =
+document.getElementById(
+    "resume-upload"
+);
+
+dropZone.addEventListener(
+    "click",
+    () => {
+
+        fileInput.click();
+    }
+);
+
+dropZone.addEventListener(
+    "dragover",
+    (e) => {
+
+        e.preventDefault();
+
+        dropZone.style.borderColor =
+        "#3b82f6";
+
+        dropZone.style.transform =
+        "scale(1.02)";
+    }
+);
+
+dropZone.addEventListener(
+    "dragleave",
+    () => {
+
+        dropZone.style.borderColor =
+        "rgba(255,255,255,0.12)";
+
+        dropZone.style.transform =
+        "scale(1)";
+    }
+);
+
+dropZone.addEventListener(
+    "drop",
+    (e) => {
+
+        e.preventDefault();
+
+        const files =
+        e.dataTransfer.files;
+
+        if (
+            files.length > 0
+        ) {
+
+            fileInput.files =
+            files;
+
+            document.querySelector(
+                ".upload-title"
+            ).innerHTML =
+            "✅ " +
+            files[0].name;
+        }
+
+        dropZone.style.transform =
+        "scale(1)";
+    }
+);
+
+fileInput.addEventListener(
+    "change",
+    function () {
+
+        if (
+            this.files.length > 0
+        ) {
+
+            document.querySelector(
+                ".upload-title"
+            ).innerHTML =
+            "✅ " +
+            this.files[0].name;
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
